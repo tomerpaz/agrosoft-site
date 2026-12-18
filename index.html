@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agrosoft Pty Ltd · Farm Manager</title>
+<meta name="description" content="Farm Manager is farm management software by Agrosoft Pty Ltd (ABN 14 668 748 481), Mount Barker, South Australia.">
+<meta name="author" content="Agrosoft Pty Ltd">
+<meta property="fb:app_id" content="1120000127517895">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agrosoft Pty Ltd">
+<meta property="og:title" content="Agrosoft Pty Ltd · Farm Manager">
+<meta property="og:description" content="Farm management software by Agrosoft Pty Ltd, Mount Barker, South Australia.">
+<meta property="og:url" content="https://agrosoft.com.au/">
+<meta property="og:image" content="https://agrosoft.com.au/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="canonical" href="https://agrosoft.com.au/">
+<link rel="icon" href="images/favicon.ico">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Agrosoft Pty Ltd","legalName":"AGROSOFT PTY LTD","url":"https://agrosoft.com.au","email":"info@agrosoft.com.au","telephone":"+61478817386","taxID":"14668748481","address":{"@type":"PostalAddress","streetAddress":"8 Appleby Rise","addressLocality":"Mount Barker","addressRegion":"SA","postalCode":"5251","addressCountry":"AU"},"sameAs":["https://www.manager.farm","https://www.facebook.com/profile.php?id=61597319099838"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f5f7f3;
+  --surface: #ffffff;
+  --fg: #1d2a20;
+  --muted: #56655a;
+  --line: #dbe3d8;
+  --green: #49a05e;
+  --green-deep: #2e7d32;
+  --hero-bg: #2f6b3c;
+  --hero-fg: #ffffff;
+  --hero-muted: #d4e8d8;
+  --ok-bg: rgba(46,125,50,.14); --ok-fg: #1b5e20; --ok-line: rgba(46,125,50,.32);
+  --part-bg: rgba(199,119,0,.14); --part-fg: #8a5300; --part-line: rgba(199,119,0,.34);
+  --none-bg: #fdeded; --none-fg: #8c1c1c; --none-line: rgba(211,47,47,.28);
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121a14; --surface: #1a241c; --fg: #e6efe7; --muted: #a3b5a7; --line: #2c3a2f;
+    --green: #6cc17f; --green-deep: #8fd49e; --hero-bg: #1d4527; --hero-fg: #f2f8f3; --hero-muted: #b5d3bc;
+    --ok-bg: rgba(108,193,127,.16); --ok-fg: #a5e0b2; --ok-line: rgba(108,193,127,.38);
+    --part-bg: rgba(230,160,40,.16); --part-fg: #f0c27a; --part-line: rgba(230,160,40,.4);
+    --none-bg: rgba(229,83,83,.16); --none-fg: #f3a5a5; --none-line: rgba(229,83,83,.4);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Hero */
+.hero { background: var(--hero-bg); color: var(--hero-fg); padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem); padding-bottom: 3.5rem; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.lang { display: inline-flex; align-items: center; gap: .4rem; color: var(--hero-fg); }
+.lang select { font: inherit; font-size: .95rem; font-weight: 600; color: var(--hero-fg); background: transparent; border: 1px solid rgba(255,255,255,.45); border-radius: 8px; padding: .35rem .5rem; min-height: 38px; cursor: pointer; }
+.lang select option { color: #1d2a20; background: #ffffff; }
+.lang select:focus-visible { outline: 3px solid var(--hero-fg); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: .01em; }
+.brand svg { width: 34px; height: 30px; flex: none; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3rem; align-items: center; margin-top: 3rem; }
+.badge { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-data); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--hero-fg); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: .35rem .8rem; }
+.badge svg { width: 16px; height: 16px; }
+.hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; margin-top: 1.1rem; letter-spacing: -.015em; }
+.hero .lead { color: var(--hero-muted); font-size: 1.2rem; margin-top: 1.1rem; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem; border-radius: 10px; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.btn-primary { background: var(--hero-fg); color: var(--hero-bg); border: 0; }
+
+/* The month row, as the app's IDA dashboard shows it */
+.board { background: var(--surface); color: var(--fg); border-radius: 14px; padding: 1rem; box-shadow: 0 18px 40px rgba(0,0,0,.22); display: grid; gap: .6rem; min-width: 0; }
+.board-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-size: .85rem; color: var(--muted); padding: 0 .15rem .25rem; }
+.board-head strong { font-family: var(--font-display); color: var(--fg); font-size: 1rem; }
+.month { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .5rem; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: .45rem; }
+.month-name { font-weight: 700; font-size: .92rem; border-radius: 7px; padding: .4rem .55rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; }
+.chip { border-radius: 7px; border: 1px solid; text-align: center; padding: .3rem .1rem; font-family: var(--font-data); font-size: .72rem; line-height: 1.2; }
+.chip b { display: block; font-family: var(--font-body); font-size: .66rem; font-weight: 700; letter-spacing: .02em; }
+.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.part { background: var(--part-bg); color: var(--part-fg); border-color: var(--part-line); }
+.none { background: var(--none-bg); color: var(--none-fg); border-color: var(--none-line); }
+.board-note { font-size: .82rem; color: var(--muted); padding: .2rem .15rem 0; }
+
+/* Sections */
+section { padding-block: 4rem; }
+.eyebrow { font-family: var(--font-data); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--green-deep); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; margin-top: .5rem; max-width: 22em; }
+.intro { color: var(--muted); margin-top: .8rem; max-width: 40em; }
+
+.records { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 2.2rem; }
+.record { background: var(--surface); padding: 1.4rem 1.3rem; display: grid; gap: .35rem; align-content: start; }
+.record h3 { font-size: 1.1rem; font-weight: 700; }
+.record p { color: var(--muted); font-size: .98rem; }
+.unit { font-family: var(--font-data); font-size: .76rem; color: var(--green-deep); }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2.2rem; counter-reset: step; }
+.step { display: grid; gap: .5rem; align-content: start; border-top: 3px solid var(--green); padding-top: 1rem; }
+.step::before { counter-increment: step; content: var(--step-word, "Step") " " counter(step); font-family: var(--font-data); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--green-deep); }
+.step h3 { font-size: 1.2rem; font-weight: 700; }
+.step p { color: var(--muted); }
+
+.easy { background: var(--surface); border-block: 1px solid var(--line); }
+.easy-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
+.easy-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: .75rem; align-items: start; }
+.easy-list svg { width: 26px; height: 26px; margin-top: .1rem; }
+.easy-list strong { display: block; }
+.easy-list span { color: var(--muted); }
+
+.cta-box { background: var(--hero-bg); color: var(--hero-fg); border-radius: 16px; padding: 2.4rem 2rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
+.cta-box h2 { margin: 0; max-width: 18em; }
+.cta-box .actions { margin-top: 0; }
+.cta-box p { color: var(--hero-muted); margin-top: .5rem; }
+
+footer { padding-block: 2rem calc(env(safe-area-inset-bottom, 0px) + 2.5rem); color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
+footer .wrap { display: grid; gap: .35rem; }
+footer .company { color: var(--fg); font-weight: 700; }
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; margin-top: 2rem; }
+  .records, .steps { grid-template-columns: minmax(0, 1fr); }
+  .easy-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .month { grid-template-columns: minmax(0, 1fr); }
+  .chip b { font-size: .6rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .board .month { animation: rise .5s ease-out both; }
+  .board .month:nth-child(3) { animation-delay: .08s; }
+  .board .month:nth-child(4) { animation-delay: .16s; }
+  @keyframes rise { from { transform: translateY(6px); } to { transform: none; } }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 107.87 95.95" aria-hidden="true"><path fill="currentColor" transform="translate(0.08 -0.25)" d="M23.9,2.3C34.6-1.1,47.5-.3,62.4,4.9c14.5,5,26.3,12.8,35.3,23.4,15.7,19.7,9.5,45.9,5.1,61.9C95.7,73.6,78.3,45.4,37.6,29.9a2.09,2.09,0,0,0-1.5,3.9c30.1,11.5,46.7,30,55.3,43.5a89.54,89.54,0,0,1,9.3,18.9l-58-20C7.8,64.2-5.8,46.7,2.1,23.8,5.9,12.9,13.2,5.7,23.9,2.3"/></svg>
+      Farm Manager
+    </div>
+    <label class="lang">
+      <span class="visually-hidden" data-i18n="langLabel">Language</span>
+      <select id="lang-select">
+        <option value="en">🇬🇧 English</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="pt">🇵🇹 Português</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="it">🇮🇹 Italiano</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="he">🇮🇱 עברית</option>
+        <option value="nl">🇳🇱 Nederlands</option>
+      </select>
+    </label>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="badge">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>
+          <span data-i18n="badge">GLOBALG.A.P. certified for IDA</span>
+        </span>
+        <h1 data-i18n="h1">Your monthly IDA records, done in minutes</h1>
+        <p class="lead" data-i18n="lead">Certified by GLOBALG.A.P. Record your inputs per field and site, and see what each month still needs.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://x.manager.farm" target="_blank" rel="noopener" data-i18n="open">Open Farm Manager</a>
+        </div>
+      </div>
+
+      <div class="board" data-i18n-aria="boardAria" aria-label="Example of the IDA dashboard">
+        <div class="board-head"><strong data-i18n="boardTitle">IDA dashboard</strong><span data-i18n="boardSub">Example farm · 2 sites · 10 fields</span></div>
+        <div class="month">
+          <div class="month-name ok" data-month="0">January 2027</div>
+          <div class="chips">
+            <div class="chip ok"><b data-i18n="cPest">Pesticides</b>10/10</div>
+            <div class="chip ok"><b data-i18n="cFert">Fertilizer</b>10/10</div>
+            <div class="chip ok"><b data-i18n="cWater">Water</b>2/2</div>
+            <div class="chip ok"><b data-i18n="cEnergy">Energy</b>2/2</div>
+            <div class="chip ok"><b data-i18n="cRain">Rain</b>2/2</div>
+          </div>
+        </div>
+        <div class="month">
+          <div class="month-name part" data-month="1">February 2027</div>
+          <div class="chips">
+            <div class="chip part"><b data-i18n="cPest">Pesticides</b>4/10</div>
+            <div class="chip ok"><b data-i18n="cFert">Fertilizer</b>10/10</div>
+            <div class="chip ok"><b data-i18n="cWater">Water</b>2/2</div>
+            <div class="chip part"><b data-i18n="cEnergy">Energy</b>1/2</div>
+            <div class="chip none"><b data-i18n="cRain">Rain</b>0/2</div>
+          </div>
+        </div>
+        <div class="month">
+          <div class="month-name part" data-month="2">March 2027</div>
+          <div class="chips">
+            <div class="chip none"><b data-i18n="cPest">Pesticides</b>0/9</div>
+            <div class="chip part"><b data-i18n="cFert">Fertilizer</b>3/9</div>
+            <div class="chip part"><b data-i18n="cWater">Water</b>1/2</div>
+            <div class="chip none"><b data-i18n="cEnergy">Energy</b>0/2</div>
+            <div class="chip none"><b data-i18n="cRain">Rain</b>0/2</div>
+          </div>
+        </div>
+        <p class="board-note" data-i18n="note">Fields or sites reported, out of those planted that month.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="eyRec">What you record</p>
+      <h2 data-i18n="hRec">Everything the IDA asks for, in one monthly form</h2>
+      <p class="intro" data-i18n="intro">One record a month. Farm Manager checks nothing is missing before you finalize.</p>
+      <div class="records">
+        <div class="record"><h3 data-i18n="r1t">Plant protection</h3><p data-i18n="r1d">Active ingredients, target pests and treated fields.</p><span class="unit" data-i18n="u1">per field</span></div>
+        <div class="record"><h3 data-i18n="r2t">Fertilizers</h3><p data-i18n="r2d">Products with their N, P and K, per field.</p><span class="unit" data-i18n="u2">per field · N / P / K</span></div>
+        <div class="record"><h3 data-i18n="r3t">Water use</h3><p data-i18n="r3d">Irrigation and product handling volumes.</p><span class="unit" data-i18n="u3">per site · m³</span></div>
+        <div class="record"><h3 data-i18n="r4t">Water abstracted</h3><p data-i18n="r4d">Volume and flow rate per source.</p><span class="unit" data-i18n="u4">per site · m³</span></div>
+        <div class="record"><h3 data-i18n="r5t">Energy</h3><p data-i18n="r5d">Electricity and fuel used, and energy generated.</p><span class="unit" data-i18n="u5">per site · kWh / litres</span></div>
+        <div class="record"><h3 data-i18n="r6t">Precipitation</h3><p data-i18n="r6d">Rainfall at each site.</p><span class="unit" data-i18n="u6">per site · mm</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="eyHow">How it works</p>
+      <h2 data-i18n="hHow">Three steps from your fields to a finished report</h2>
+      <div class="steps">
+        <div class="step"><h3 data-i18n="s1t">Map your sites and fields</h3><p data-i18n="s1d">Draw your fields on the satellite map and set crops and dates.</p></div>
+        <div class="step"><h3 data-i18n="s2t">Fill in each month</h3><p data-i18n="s2d">Add what you applied and used. Save a draft any time.</p></div>
+        <div class="step"><h3 data-i18n="s3t">Finalize and export</h3><p data-i18n="s3d">Finalize the month and export to PDF or Excel.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="easy">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="eyEasy">Made easy</p>
+      <h2 data-i18n="hEasy">Built for growers</h2>
+      <ul class="easy-list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--green)" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/></svg><div><strong data-i18n="e1t">See what's missing</strong><span data-i18n="e1d">Every month shows what's reported.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--green)" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/></svg><div><strong data-i18n="e2t">Only planted fields</strong><span data-i18n="e2d">No records for fields not planted that month.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--green)" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/></svg><div><strong data-i18n="e3t">Works on your phone</strong><span data-i18n="e3d">In the field, the packhouse or the office.</span></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--green)" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2Z"/></svg><div><strong data-i18n="e4t">In your language</strong><span data-i18n="e4d">8 languages, including Spanish and Dutch.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2 data-i18n="ctaT">Start your IDA records today</h2>
+          <p data-i18n="ctaD">Add your first site and you're ready.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://x.manager.farm" target="_blank" rel="noopener" data-i18n="open">Open Farm Manager</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><span data-i18n="footer">Farm Manager · GLOBALG.A.P. certified for IDA reporting</span> · <span dir="ltr">x.manager.farm</span></p>
+    <p class="company" data-i18n="productOf">Farm Manager is a product of Agrosoft Pty Ltd.</p>
+    <p><span dir="ltr">© 2026 Agrosoft Pty Ltd · ABN 14 668 748 481 · 8 Appleby Rise, Mount Barker SA 5251, Australia</span></p>
+    <p><span dir="ltr"><a href="tel:+61478817386">+61 478 817 386</a> · <a href="mailto:info@agrosoft.com.au">info@agrosoft.com.au</a> · <a href="https://www.manager.farm" target="_blank" rel="noopener">www.manager.farm</a> · <a href="https://www.facebook.com/profile.php?id=61597319099838" target="_blank" rel="noopener">Facebook</a></span></p>
+    <p><a href="https://www.manager.farm/privacy.html" target="_blank" rel="noopener" data-i18n="privacy">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<script>
+  // Page texts per language (the app's 8). Keys match data-i18n / data-i18n-aria.
+  const I18N = {
+    en: {
+      badge: "GLOBALG.A.P. certified for IDA", h1: "Your monthly IDA records, done in minutes",
+      lead: "Certified by GLOBALG.A.P. Record your inputs per field and site, and see what each month still needs.",
+      open: "Open Farm Manager", boardAria: "Example of the IDA dashboard",
+      boardTitle: "IDA dashboard", boardSub: "Example farm · 2 sites · 10 fields",
+      cPest: "Pesticides", cFert: "Fertilizer", cWater: "Water", cEnergy: "Energy", cRain: "Rain",
+      note: "Fields or sites reported, out of those planted that month.",
+      eyRec: "What you record", hRec: "Everything the IDA asks for, in one monthly form",
+      intro: "One record a month. Farm Manager checks nothing is missing before you finalize.",
+      r1t: "Plant protection", r1d: "Active ingredients, target pests and treated fields.", u1: "per field",
+      r2t: "Fertilizers", r2d: "Products with their N, P and K, per field.", u2: "per field · N / P / K",
+      r3t: "Water use", r3d: "Irrigation and product handling volumes.", u3: "per site · m³",
+      r4t: "Water abstracted", r4d: "Volume and flow rate per source.", u4: "per site · m³",
+      r5t: "Energy", r5d: "Electricity and fuel used, and energy generated.", u5: "per site · kWh / litres",
+      r6t: "Precipitation", r6d: "Rainfall at each site.", u6: "per site · mm",
+      eyHow: "How it works", hHow: "Three steps from your fields to a finished report", step: "Step",
+      s1t: "Map your sites and fields", s1d: "Draw your fields on the satellite map and set crops and dates.",
+      s2t: "Fill in each month", s2d: "Add what you applied and used. Save a draft any time.",
+      s3t: "Finalize and export", s3d: "Finalize the month and export to PDF or Excel.",
+      eyEasy: "Made easy", hEasy: "Built for growers",
+      e1t: "See what's missing", e1d: "Every month shows what's reported.",
+      e2t: "Only planted fields", e2d: "No records for fields not planted that month.",
+      e3t: "Works on your phone", e3d: "In the field, the packhouse or the office.",
+      e4t: "In your language", e4d: "8 languages, including Spanish and Dutch.",
+      ctaT: "Start your IDA records today", ctaD: "Add your first site and you're ready.",
+      footer: "Farm Manager · GLOBALG.A.P. certified for IDA reporting",
+      langLabel: "Language", productOf: "Farm Manager is a product of Agrosoft Pty Ltd.", privacy: "Privacy Policy",
+    },
+    he: {
+      badge: "מאושר GLOBALG.A.P. ל-IDA", h1: "דיווחי ה-IDA החודשיים שלך, בכמה דקות",
+      lead: "מאושר על ידי GLOBALG.A.P. רשמו את התשומות לפי חלקה ואתר, וראו מה עוד חסר בכל חודש.",
+      open: "כניסה ל-Farm Manager", boardAria: "דוגמה ללוח ה-IDA",
+      boardTitle: "לוח IDA", boardSub: "משק לדוגמה · 2 אתרים · 10 חלקות",
+      cPest: "הדברה", cFert: "דשן", cWater: "מים", cEnergy: "אנרגיה", cRain: "משקעים",
+      note: "חלקות או אתרים שדווחו, מתוך אלה ששתולים באותו חודש.",
+      eyRec: "מה מדווחים", hRec: "כל מה שה-IDA דורש, בטופס חודשי אחד",
+      intro: "רשומה אחת בחודש. Farm Manager בודק שלא חסר דבר לפני הסיום.",
+      r1t: "הגנת הצומח", r1d: "חומרים פעילים, מזיקי מטרה וחלקות מטופלות.", u1: "לפי חלקה",
+      r2t: "דשנים", r2d: "מוצרים עם ה-N, P ו-K שלהם, לפי חלקה.", u2: "לפי חלקה · N / P / K",
+      r3t: "שימוש במים", r3d: "כמויות השקיה וטיפול בתוצרת.", u3: "לפי אתר · קוב",
+      r4t: "שאיבת מים", r4d: "כמות וספיקה לכל מקור.", u4: "לפי אתר · קוב",
+      r5t: "אנרגיה", r5d: "חשמל ודלק שנצרכו, ואנרגיה שיוצרה.", u5: "לפי אתר · קוט\"ש / ליטר",
+      r6t: "משקעים", r6d: "כמות גשם בכל אתר.", u6: "לפי אתר · מ\"מ",
+      eyHow: "איך זה עובד", hHow: "שלושה צעדים מהשדה לדוח מוכן", step: "שלב",
+      s1t: "מפו את האתרים והחלקות", s1d: "סמנו את החלקות על מפת הלוויין והגדירו גידולים ותאריכים.",
+      s2t: "מלאו כל חודש", s2d: "הוסיפו מה יושם ומה נצרך. שמרו טיוטה בכל רגע.",
+      s3t: "סיום וייצוא", s3d: "סיימו את החודש וייצאו ל-PDF או Excel.",
+      eyEasy: "פשוט", hEasy: "נבנה עבור מגדלים",
+      e1t: "רואים מה חסר", e1d: "כל חודש מראה מה דווח.",
+      e2t: "רק חלקות שתולות", e2d: "אין רשומות לחלקות שאינן שתולות באותו חודש.",
+      e3t: "עובד בטלפון", e3d: "בשדה, בבית האריזה או במשרד.",
+      e4t: "בשפה שלך", e4d: "8 שפות, כולל ספרדית והולנדית.",
+      ctaT: "התחילו לדווח IDA עוד היום", ctaD: "הוסיפו את האתר הראשון ואתם מוכנים.",
+      footer: "Farm Manager · מאושר GLOBALG.A.P. לדיווח IDA",
+      langLabel: "שפה", productOf: "Farm Manager הוא מוצר של Agrosoft Pty Ltd.", privacy: "מדיניות פרטיות",
+    },
+    es: {
+      badge: "Certificado por GLOBALG.A.P. para IDA", h1: "Tus registros IDA mensuales, en minutos",
+      lead: "Certificado por GLOBALG.A.P. Registra tus insumos por campo y sitio, y ve qué le falta a cada mes.",
+      open: "Abrir Farm Manager", boardAria: "Ejemplo del panel IDA",
+      boardTitle: "Panel IDA", boardSub: "Finca de ejemplo · 2 sitios · 10 campos",
+      cPest: "Pesticidas", cFert: "Fertilizante", cWater: "Agua", cEnergy: "Energía", cRain: "Lluvia",
+      note: "Campos o sitios registrados, de los plantados ese mes.",
+      eyRec: "Qué registras", hRec: "Todo lo que pide IDA, en un formulario mensual",
+      intro: "Un registro al mes. Farm Manager comprueba que no falte nada antes de finalizar.",
+      r1t: "Protección vegetal", r1d: "Ingredientes activos, plagas objetivo y campos tratados.", u1: "por campo",
+      r2t: "Fertilizantes", r2d: "Productos con su N, P y K, por campo.", u2: "por campo · N / P / K",
+      r3t: "Uso de agua", r3d: "Volúmenes de riego y manipulación del producto.", u3: "por sitio · m³",
+      r4t: "Agua extraída", r4d: "Volumen y caudal por fuente.", u4: "por sitio · m³",
+      r5t: "Energía", r5d: "Electricidad y combustible usados, y energía generada.", u5: "por sitio · kWh / litros",
+      r6t: "Precipitación", r6d: "Lluvia en cada sitio.", u6: "por sitio · mm",
+      eyHow: "Cómo funciona", hHow: "Tres pasos de tus campos a un informe terminado", step: "Paso",
+      s1t: "Mapea tus sitios y campos", s1d: "Dibuja tus campos en el mapa satelital y define cultivos y fechas.",
+      s2t: "Completa cada mes", s2d: "Añade lo que aplicaste y usaste. Guarda un borrador cuando quieras.",
+      s3t: "Finaliza y exporta", s3d: "Finaliza el mes y exporta a PDF o Excel.",
+      eyEasy: "Fácil", hEasy: "Hecho para productores",
+      e1t: "Ve lo que falta", e1d: "Cada mes muestra lo registrado.",
+      e2t: "Solo campos plantados", e2d: "Sin registros para campos no plantados ese mes.",
+      e3t: "Funciona en tu móvil", e3d: "En el campo, el almacén o la oficina.",
+      e4t: "En tu idioma", e4d: "8 idiomas, incluidos español y neerlandés.",
+      ctaT: "Empieza hoy tus registros IDA", ctaD: "Añade tu primer sitio y listo.",
+      footer: "Farm Manager · Certificado por GLOBALG.A.P. para informes IDA",
+      langLabel: "Idioma", productOf: "Farm Manager es un producto de Agrosoft Pty Ltd.", privacy: "Política de privacidad",
+    },
+    pt: {
+      badge: "Certificado GLOBALG.A.P. para IDA", h1: "Os seus registos IDA mensais, em minutos",
+      lead: "Certificado pela GLOBALG.A.P. Registe os seus fatores de produção por campo e local, e veja o que falta em cada mês.",
+      open: "Abrir o Farm Manager", boardAria: "Exemplo do painel IDA",
+      boardTitle: "Painel IDA", boardSub: "Exploração de exemplo · 2 locais · 10 campos",
+      cPest: "Pesticidas", cFert: "Fertilizante", cWater: "Água", cEnergy: "Energia", cRain: "Chuva",
+      note: "Campos ou locais registados, dos plantados nesse mês.",
+      eyRec: "O que regista", hRec: "Tudo o que o IDA pede, num formulário mensal",
+      intro: "Um registo por mês. O Farm Manager verifica que nada falta antes de concluir.",
+      r1t: "Proteção das plantas", r1d: "Substâncias ativas, pragas-alvo e campos tratados.", u1: "por campo",
+      r2t: "Fertilizantes", r2d: "Produtos com o seu N, P e K, por campo.", u2: "por campo · N / P / K",
+      r3t: "Uso de água", r3d: "Volumes de rega e de manuseamento do produto.", u3: "por local · m³",
+      r4t: "Água captada", r4d: "Volume e caudal por origem.", u4: "por local · m³",
+      r5t: "Energia", r5d: "Eletricidade e combustível usados, e energia gerada.", u5: "por local · kWh / litros",
+      r6t: "Precipitação", r6d: "Chuva em cada local.", u6: "por local · mm",
+      eyHow: "Como funciona", hHow: "Três passos dos seus campos a um relatório pronto", step: "Passo",
+      s1t: "Mapeie locais e campos", s1d: "Desenhe os campos no mapa de satélite e defina culturas e datas.",
+      s2t: "Preencha cada mês", s2d: "Adicione o que aplicou e usou. Guarde um rascunho a qualquer momento.",
+      s3t: "Conclua e exporte", s3d: "Conclua o mês e exporte para PDF ou Excel.",
+      eyEasy: "Simples", hEasy: "Feito para produtores",
+      e1t: "Veja o que falta", e1d: "Cada mês mostra o que está registado.",
+      e2t: "Só campos plantados", e2d: "Sem registos para campos não plantados nesse mês.",
+      e3t: "Funciona no telemóvel", e3d: "No campo, no armazém ou no escritório.",
+      e4t: "Na sua língua", e4d: "8 línguas, incluindo espanhol e neerlandês.",
+      ctaT: "Comece hoje os seus registos IDA", ctaD: "Adicione o primeiro local e está pronto.",
+      footer: "Farm Manager · Certificado GLOBALG.A.P. para relatórios IDA",
+      langLabel: "Língua", productOf: "O Farm Manager é um produto da Agrosoft Pty Ltd.", privacy: "Política de privacidade",
+    },
+    fr: {
+      badge: "Certifié GLOBALG.A.P. pour l'IDA", h1: "Vos relevés IDA mensuels, en quelques minutes",
+      lead: "Certifié par GLOBALG.A.P. Saisissez vos intrants par parcelle et par site, et voyez ce qui manque chaque mois.",
+      open: "Ouvrir Farm Manager", boardAria: "Exemple du tableau de bord IDA",
+      boardTitle: "Tableau de bord IDA", boardSub: "Exploitation exemple · 2 sites · 10 parcelles",
+      cPest: "Pesticides", cFert: "Engrais", cWater: "Eau", cEnergy: "Énergie", cRain: "Pluie",
+      note: "Parcelles ou sites saisis, sur ceux plantés ce mois-là.",
+      eyRec: "Ce que vous saisissez", hRec: "Tout ce que demande l'IDA, dans un formulaire mensuel",
+      intro: "Un relevé par mois. Farm Manager vérifie que rien ne manque avant la validation.",
+      r1t: "Protection des cultures", r1d: "Substances actives, ravageurs ciblés et parcelles traitées.", u1: "par parcelle",
+      r2t: "Engrais", r2d: "Produits avec leur N, P et K, par parcelle.", u2: "par parcelle · N / P / K",
+      r3t: "Consommation d'eau", r3d: "Volumes d'irrigation et de conditionnement.", u3: "par site · m³",
+      r4t: "Eau prélevée", r4d: "Volume et débit par source.", u4: "par site · m³",
+      r5t: "Énergie", r5d: "Électricité et carburant consommés, et énergie produite.", u5: "par site · kWh / litres",
+      r6t: "Précipitations", r6d: "Pluie sur chaque site.", u6: "par site · mm",
+      eyHow: "Comment ça marche", hHow: "Trois étapes de vos parcelles au rapport final", step: "Étape",
+      s1t: "Cartographiez sites et parcelles", s1d: "Tracez vos parcelles sur la carte satellite et indiquez cultures et dates.",
+      s2t: "Remplissez chaque mois", s2d: "Ajoutez ce que vous avez appliqué et consommé. Enregistrez un brouillon à tout moment.",
+      s3t: "Validez et exportez", s3d: "Validez le mois et exportez en PDF ou Excel.",
+      eyEasy: "Simple", hEasy: "Conçu pour les producteurs",
+      e1t: "Voyez ce qui manque", e1d: "Chaque mois montre ce qui est saisi.",
+      e2t: "Seules les parcelles plantées", e2d: "Aucun relevé pour les parcelles non plantées ce mois-là.",
+      e3t: "Sur votre téléphone", e3d: "Au champ, à la station de conditionnement ou au bureau.",
+      e4t: "Dans votre langue", e4d: "8 langues, dont l'espagnol et le néerlandais.",
+      ctaT: "Commencez vos relevés IDA aujourd'hui", ctaD: "Ajoutez votre premier site et c'est parti.",
+      footer: "Farm Manager · Certifié GLOBALG.A.P. pour les rapports IDA",
+      langLabel: "Langue", productOf: "Farm Manager est un produit d'Agrosoft Pty Ltd.", privacy: "Politique de confidentialité",
+    },
+    it: {
+      badge: "Certificato GLOBALG.A.P. per IDA", h1: "Le tue registrazioni IDA mensili, in pochi minuti",
+      lead: "Certificato da GLOBALG.A.P. Registra i tuoi input per campo e sito, e vedi cosa manca a ogni mese.",
+      open: "Apri Farm Manager", boardAria: "Esempio della dashboard IDA",
+      boardTitle: "Dashboard IDA", boardSub: "Azienda di esempio · 2 siti · 10 campi",
+      cPest: "Fitofarmaci", cFert: "Fertilizzante", cWater: "Acqua", cEnergy: "Energia", cRain: "Pioggia",
+      note: "Campi o siti registrati, su quelli coltivati quel mese.",
+      eyRec: "Cosa registri", hRec: "Tutto ciò che chiede l'IDA, in un modulo mensile",
+      intro: "Una registrazione al mese. Farm Manager controlla che non manchi nulla prima di concludere.",
+      r1t: "Difesa delle colture", r1d: "Principi attivi, parassiti bersaglio e campi trattati.", u1: "per campo",
+      r2t: "Fertilizzanti", r2d: "Prodotti con il loro N, P e K, per campo.", u2: "per campo · N / P / K",
+      r3t: "Uso dell'acqua", r3d: "Volumi di irrigazione e di lavorazione del prodotto.", u3: "per sito · m³",
+      r4t: "Acqua prelevata", r4d: "Volume e portata per fonte.", u4: "per sito · m³",
+      r5t: "Energia", r5d: "Elettricità e carburante usati, ed energia prodotta.", u5: "per sito · kWh / litri",
+      r6t: "Precipitazioni", r6d: "Pioggia in ogni sito.", u6: "per sito · mm",
+      eyHow: "Come funziona", hHow: "Tre passi dai tuoi campi a un report finito", step: "Passo",
+      s1t: "Mappa siti e campi", s1d: "Disegna i campi sulla mappa satellitare e imposta colture e date.",
+      s2t: "Compila ogni mese", s2d: "Aggiungi ciò che hai applicato e usato. Salva una bozza quando vuoi.",
+      s3t: "Concludi ed esporta", s3d: "Concludi il mese ed esporta in PDF o Excel.",
+      eyEasy: "Semplice", hEasy: "Pensato per i coltivatori",
+      e1t: "Vedi cosa manca", e1d: "Ogni mese mostra cosa è registrato.",
+      e2t: "Solo campi coltivati", e2d: "Nessuna registrazione per i campi non coltivati quel mese.",
+      e3t: "Funziona sul telefono", e3d: "In campo, in magazzino o in ufficio.",
+      e4t: "Nella tua lingua", e4d: "8 lingue, tra cui spagnolo e olandese.",
+      ctaT: "Inizia oggi le registrazioni IDA", ctaD: "Aggiungi il primo sito e sei pronto.",
+      footer: "Farm Manager · Certificato GLOBALG.A.P. per i report IDA",
+      langLabel: "Lingua", productOf: "Farm Manager è un prodotto di Agrosoft Pty Ltd.", privacy: "Informativa sulla privacy",
+    },
+    de: {
+      badge: "GLOBALG.A.P.-zertifiziert für IDA", h1: "Ihre monatlichen IDA-Aufzeichnungen, in Minuten erledigt",
+      lead: "Zertifiziert von GLOBALG.A.P. Erfassen Sie Ihre Betriebsmittel pro Feld und Standort und sehen Sie, was jedem Monat noch fehlt.",
+      open: "Farm Manager öffnen", boardAria: "Beispiel des IDA-Dashboards",
+      boardTitle: "IDA-Dashboard", boardSub: "Beispielbetrieb · 2 Standorte · 10 Felder",
+      cPest: "Pflanzenschutz", cFert: "Dünger", cWater: "Wasser", cEnergy: "Energie", cRain: "Regen",
+      note: "Erfasste Felder oder Standorte, von den in diesem Monat bepflanzten.",
+      eyRec: "Was Sie erfassen", hRec: "Alles, was IDA verlangt, in einem Monatsformular",
+      intro: "Ein Eintrag pro Monat. Farm Manager prüft vor dem Abschluss, dass nichts fehlt.",
+      r1t: "Pflanzenschutz", r1d: "Wirkstoffe, Zielschädlinge und behandelte Felder.", u1: "pro Feld",
+      r2t: "Dünger", r2d: "Produkte mit ihrem N, P und K, pro Feld.", u2: "pro Feld · N / P / K",
+      r3t: "Wassernutzung", r3d: "Mengen für Bewässerung und Produktaufbereitung.", u3: "pro Standort · m³",
+      r4t: "Wasserentnahme", r4d: "Menge und Durchfluss pro Quelle.", u4: "pro Standort · m³",
+      r5t: "Energie", r5d: "Verbrauchter Strom und Kraftstoff sowie erzeugte Energie.", u5: "pro Standort · kWh / Liter",
+      r6t: "Niederschlag", r6d: "Regen an jedem Standort.", u6: "pro Standort · mm",
+      eyHow: "So funktioniert's", hHow: "In drei Schritten vom Feld zum fertigen Bericht", step: "Schritt",
+      s1t: "Standorte und Felder erfassen", s1d: "Zeichnen Sie Ihre Felder auf der Satellitenkarte ein und legen Sie Kulturen und Daten fest.",
+      s2t: "Jeden Monat ausfüllen", s2d: "Tragen Sie ein, was Sie ausgebracht und verbraucht haben. Jederzeit als Entwurf speichern.",
+      s3t: "Abschließen und exportieren", s3d: "Schließen Sie den Monat ab und exportieren Sie als PDF oder Excel.",
+      eyEasy: "Einfach", hEasy: "Gemacht für Erzeuger",
+      e1t: "Sehen, was fehlt", e1d: "Jeder Monat zeigt, was erfasst ist.",
+      e2t: "Nur bepflanzte Felder", e2d: "Keine Einträge für Felder, die in diesem Monat nicht bepflanzt sind.",
+      e3t: "Läuft auf dem Handy", e3d: "Auf dem Feld, im Packhaus oder im Büro.",
+      e4t: "In Ihrer Sprache", e4d: "8 Sprachen, darunter Spanisch und Niederländisch.",
+      ctaT: "Starten Sie heute mit IDA", ctaD: "Legen Sie Ihren ersten Standort an und los geht's.",
+      footer: "Farm Manager · GLOBALG.A.P.-zertifiziert für IDA-Berichte",
+      langLabel: "Sprache", productOf: "Farm Manager ist ein Produkt der Agrosoft Pty Ltd.", privacy: "Datenschutzerklärung",
+    },
+    nl: {
+      badge: "GLOBALG.A.P.-gecertificeerd voor IDA", h1: "Uw maandelijkse IDA-registraties, in enkele minuten",
+      lead: "Gecertificeerd door GLOBALG.A.P. Registreer uw middelen per perceel en locatie, en zie wat elke maand nog nodig heeft.",
+      open: "Farm Manager openen", boardAria: "Voorbeeld van het IDA-dashboard",
+      boardTitle: "IDA-dashboard", boardSub: "Voorbeeldbedrijf · 2 locaties · 10 percelen",
+      cPest: "Gewasbescherming", cFert: "Meststof", cWater: "Water", cEnergy: "Energie", cRain: "Regen",
+      note: "Geregistreerde percelen of locaties, van die welke die maand beplant zijn.",
+      eyRec: "Wat u registreert", hRec: "Alles wat IDA vraagt, in één maandformulier",
+      intro: "Eén registratie per maand. Farm Manager controleert dat niets ontbreekt voordat u afrondt.",
+      r1t: "Gewasbescherming", r1d: "Werkzame stoffen, doelplagen en behandelde percelen.", u1: "per perceel",
+      r2t: "Meststoffen", r2d: "Producten met hun N, P en K, per perceel.", u2: "per perceel · N / P / K",
+      r3t: "Watergebruik", r3d: "Volumes voor irrigatie en productbehandeling.", u3: "per locatie · m³",
+      r4t: "Wateronttrekking", r4d: "Volume en debiet per bron.", u4: "per locatie · m³",
+      r5t: "Energie", r5d: "Gebruikte elektriciteit en brandstof, en opgewekte energie.", u5: "per locatie · kWh / liter",
+      r6t: "Neerslag", r6d: "Regen op elke locatie.", u6: "per locatie · mm",
+      eyHow: "Zo werkt het", hHow: "In drie stappen van uw percelen naar een afgerond rapport", step: "Stap",
+      s1t: "Breng locaties en percelen in kaart", s1d: "Teken uw percelen op de satellietkaart en stel gewassen en datums in.",
+      s2t: "Vul elke maand in", s2d: "Voeg toe wat u heeft toegepast en gebruikt. Bewaar op elk moment een concept.",
+      s3t: "Afronden en exporteren", s3d: "Rond de maand af en exporteer naar PDF of Excel.",
+      eyEasy: "Eenvoudig", hEasy: "Gemaakt voor telers",
+      e1t: "Zie wat ontbreekt", e1d: "Elke maand toont wat geregistreerd is.",
+      e2t: "Alleen beplante percelen", e2d: "Geen registraties voor percelen die die maand niet beplant zijn.",
+      e3t: "Werkt op uw telefoon", e3d: "Op het veld, in de pakstal of op kantoor.",
+      e4t: "In uw taal", e4d: "8 talen, waaronder Spaans en Nederlands.",
+      ctaT: "Begin vandaag met uw IDA-registraties", ctaD: "Voeg uw eerste locatie toe en u bent klaar.",
+      footer: "Farm Manager · GLOBALG.A.P.-gecertificeerd voor IDA-rapportage",
+      langLabel: "Taal", productOf: "Farm Manager is een product van Agrosoft Pty Ltd.", privacy: "Privacybeleid",
+    },
+  };
+  const RTL = new Set(["he"]);
+  const LANG_KEY = "fm-landing-lang";
+
+  const pickInitial = () => {
+    try { const saved = localStorage.getItem(LANG_KEY); if (saved && I18N[saved]) return saved; } catch { /* storage off */ }
+    const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+    return nav === "iw" ? "he" : (I18N[nav] ? nav : "en");
+  };
+
+  const applyLang = (lang) => {
+    const t = I18N[lang];
+    const root = document.documentElement;
+    root.lang = lang;
+    root.dir = RTL.has(lang) ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n] ?? I18N.en[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t[el.dataset.i18nAria]));
+    root.style.setProperty("--step-word", JSON.stringify(t.step));
+    // The example months, in this language.
+    const fmt = new Intl.DateTimeFormat(lang, { month: "long", year: "numeric" });
+    document.querySelectorAll("[data-month]").forEach((el) => { el.textContent = fmt.format(new Date(2027, Number(el.dataset.month), 1)); });
+    document.getElementById("lang-select").value = lang;
+  };
+
+  document.getElementById("lang-select").addEventListener("change", (e) => {
+    applyLang(e.target.value);
+    try { localStorage.setItem(LANG_KEY, e.target.value); } catch { /* remembered for this visit only */ }
+  });
+  applyLang(pickInitial());
+</script>
+</body>
+</html>
